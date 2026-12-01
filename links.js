@@ -36,7 +36,7 @@ window.ATRIUM = {
           icon: "star",
           badge: "Personal",
           personal: true,
-          url: "",            // ← LINK 1: Signum web app (/exec)  – see SETUP.md
+          url: "https://script.google.com/a/macros/fdmc.school.nz/s/AKfycbxceksBb-iBk8puJAmoYerzC5AE0-gv94i3JfdK9NTtZlOawfdvCAyKv_fmuvfHYU9Vyg/exec",            // ← LINK 1: Signum web app (/exec)  – see SETUP.md
         },
         {
           name: "Google Classroom",
@@ -65,7 +65,7 @@ window.ATRIUM = {
           icon: "clock",
           url: "https://nicksiffleet-gif.github.io/mahi-timatanga/",
           extra: [
-            { label: "Add a question", url: "" },   // ← LINK 2: Add-a-question Google Form
+            { label: "Add a question", url: "https://forms.gle/9H6X8YQ2JUzDbxLR8" },   // ← LINK 2: Add-a-question Google Form
           ],
         },
         {
@@ -75,14 +75,16 @@ window.ATRIUM = {
           note: "Opens the Sheet → Prism › Make a quiz…",
           personal: true,
           badge: "Personal",
-          url: "",            // ← LINK 3: Prism Google Sheet
+          url: "https://docs.google.com/spreadsheets/d/1PSIMCm2O2DSdShZ_HJ1JgEVOVri6FmR96HnXpA-Y89M/edit?gid=2038279267#gid=2038279267",            // ← LINK 3: Prism Google Sheet
         },
       ],
       linksTitle: "Maths department Drive",
       links: [
         // ← LINK 4+: add one line per Drive folder, e.g.
         // { label: "Year 9 Resources", url: "https://drive.google.com/drive/folders/..." },
-        { label: "Maths shared drive", url: "" },
+        { label: "2026 Maths Drive", url: "https://drive.google.com/drive/folders/1ffgqi-HQOvBCmUYMe4rjc7WO47O_IWyG" },
+         { label: "Yr 9 Maths", url: "https://drive.google.com/drive/folders/1VHpV29ahw0k2Koz4zlfggzWkUbIpfqsZ" },
+         { label: "Yr 10 Maths", url: "https://drive.google.com/drive/folders/1FAEsn0xs-WVd4-dzTcG2-i-giqBztwQj" },
       ],
     },
 
@@ -115,7 +117,7 @@ window.ATRIUM = {
           icon: "laurel",
           badge: "Board only",
           personal: true,
-          url: "",            // ← LINK 5: Foundation Members & Leads app (/exec)
+          url: "https://script.google.com/macros/s/AKfycbyPrV_pfm_8jZDWk7-4XSy8PgyaG8r1HrX2pl9CYAsrE0Al7dP7b9hzZON7Tx1CeAVQ/exec",            // ← LINK 5: Foundation Members & Leads app (/exec)
           extra: [
             { label: "Foundation website", url: "https://fdmcfoundation.co.nz/" },
             { label: "Membership (Raisely)", url: "https://fdmc-foundation-membership.raiselysite.com/" },
@@ -135,7 +137,7 @@ window.ATRIUM = {
       collapsed: true,
       items: [],
       links: [
-        { label: "Signum – Apps Script",            url: "" },  // ← LINK 6
+        { label: "Signum – Apps Script",            url: "https://script.google.com/a/macros/fdmc.school.nz/s/AKfycbxceksBb-iBk8puJAmoYerzC5AE0-gv94i3JfdK9NTtZlOawfdvCAyKv_fmuvfHYU9Vyg/exec" },  // ← LINK 6
         { label: "Signum – Drive folder",           url: "" },  // ← LINK 7
         { label: "Mahi Tīmatanga – Question library", url: "" },  // ← LINK 8
         { label: "Mahi Tīmatanga – GitHub repo",    url: "https://github.com/nicksiffleet-gif/mahi-timatanga" },
