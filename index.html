@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atrium · FDMC</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="crest.png">
+<meta name="theme-color" content="#13294B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!--
+  ATRIUM – home page for FDMC teaching tools.
+  You normally don't need to edit this file. All links live in links.js.
+-->
+<style>
+  :root{
+    --navy:#13294B; --navy-2:#0C1B33; --blue:#1F3F99; --blue-soft:#E8EDF8;
+    --card:#9E1B32; --card-2:#7D1527; --card-soft:#F7E6E9;
+    --gold:#D4A72C; --gold-soft:#FBF1D3; --gold-text:#8E6B12;
+    --ink:#16181D; --muted:#5B6170; --line:#E2E5EB; --bg:#F4F5F7; --white:#fff;
+    --radius:16px; --shadow:0 1px 2px rgba(19,41,75,.06),0 4px 14px rgba(19,41,75,.06);
+    --shadow-hover:0 2px 4px rgba(19,41,75,.08),0 12px 28px rgba(19,41,75,.12);
+    --head:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.45}
+  a{color:inherit}
+
+  /* ---------- Header ---------- */
+  .stripe{height:6px;background:linear-gradient(90deg,var(--card) 0 33.3%,var(--blue) 33.3% 66.6%,var(--gold) 66.6% 100%)}
+  header.hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:
+      radial-gradient(900px 380px at 85% -10%,rgba(31,63,153,.55),transparent 60%),
+      radial-gradient(700px 300px at -5% 120%,rgba(158,27,50,.45),transparent 60%),
+      linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%);
+  }
+  header.hero::after{ /* faint star, from the crest */
+    content:"";position:absolute;right:-60px;top:-60px;width:360px;height:360px;opacity:.06;
+    background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23fff' d='M50 0l6 38 38-6-32 18 32 18-38-6-6 38-6-38-38 6 32-18L6 32l38 6z'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+  .hero-inner{display:flex;align-items:center;gap:26px;padding-top:34px;padding-bottom:30px;position:relative;z-index:1}
+  .crest{width:84px;height:auto;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+  .brand h1{font-family:var(--head);font-weight:700;font-size:48px;letter-spacing:-.02em;margin:0;line-height:1}
+  .brand h1 span{color:var(--gold)}
+  .brand .sub{margin-top:8px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  .hero-right{margin-left:auto;text-align:right}
+  .greet{font-family:var(--head);font-size:22px;font-weight:600}
+  .date{font-size:14px;color:rgba(255,255,255,.72);margin-top:2px}
+  .prayer{position:relative;z-index:1;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;padding-bottom:38px;
+    font-size:13px;color:rgba(255,255,255,.75);letter-spacing:.03em;text-align:center}
+  .prayer b{color:var(--gold);font-weight:600;margin:0 8px}
+
+  /* ---------- Toolbar ---------- */
+  .toolbar{display:flex;align-items:center;gap:14px;margin:-22px auto 8px;position:relative;z-index:2}
+  .search{flex:1;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:0 16px;height:48px;box-shadow:var(--shadow)}
+  .search svg{width:18px;height:18px;color:var(--muted);flex:none}
+  .search input{flex:1;border:0;outline:0;font:inherit;font-size:15px;background:transparent;color:var(--ink)}
+  .search kbd{font:600 11px var(--body);color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+  .jump{display:flex;gap:6px;flex-wrap:wrap}
+  .jump a{text-decoration:none;font-size:13px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);
+    padding:0 14px;height:48px;display:flex;align-items:center;border-radius:14px;box-shadow:var(--shadow)}
+  .jump a:hover{border-color:var(--navy)}
+
+  /* ---------- Sections ---------- */
+  main{padding-bottom:40px}
+  section.block{margin-top:38px;scroll-margin-top:20px}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px}
+  .sec-head h2{font-family:var(--head);font-size:24px;margin:0;color:var(--navy);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+  .sec-head h2::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--sec,var(--card));transform:rotate(45deg)}
+  .sec-head p{margin:0;color:var(--muted);font-size:14px}
+  #sec-everyday{--sec:var(--gold)} #sec-maths{--sec:var(--card)} #sec-subjects{--sec:var(--blue)}
+  #sec-extra{--sec:var(--gold)} #sec-admin{--sec:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .tool{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);overflow:hidden;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+  .tool::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sec,var(--card))}
+  .tool-main{display:flex;gap:16px;padding:20px 20px 18px 22px;text-decoration:none;flex:1}
+  a.tool-main:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:var(--radius)}
+  .tool:has(a.tool-main:hover){transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#cfd5df}
+  .ico{width:52px;height:52px;flex:none;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(150deg,var(--navy),#1D3461);color:var(--gold);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .ico svg{width:28px;height:28px}
+  .tool h3{margin:1px 0 4px;font-family:var(--head);font-size:19px;color:var(--navy);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tool h3 .open{opacity:0;transition:opacity .15s;color:var(--card)}
+  .tool:has(a.tool-main:hover) h3 .open{opacity:1}
+  .tool p{margin:0;color:var(--muted);font-size:14px}
+  .tool .note{margin-top:8px;font-size:12.5px;color:var(--gold-text);background:var(--gold-soft);display:inline-block;padding:3px 9px;border-radius:8px}
+  .badge{font:600 10.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--card);background:var(--card-soft);padding:3px 8px;border-radius:999px}
+  .badge.need{color:var(--muted);background:#EEF0F3}
+  .extras{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px 16px 22px;border-top:1px solid var(--line);background:#FAFBFC}
+
+  .chip{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:13px;font-weight:500;color:var(--navy);
+    background:var(--blue-soft);border:1px solid transparent;padding:6px 11px;border-radius:10px;transition:background .15s,border-color .15s}
+  .chip svg{width:15px;height:15px;flex:none}
+  a.chip:hover{background:#fff;border-color:var(--blue)}
+  .chip.need{background:transparent;border:1px dashed #c6ccd6;color:var(--muted);cursor:default}
+
+  .linkbox{margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .linkbox h4{margin:0 0 10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .linkbox .chips{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* placeholder & missing link states */
+  .tool.placeholder{background:repeating-linear-gradient(135deg,#fff 0 14px,#FAFBFC 14px 28px);border-style:dashed;box-shadow:none}
+  .tool.placeholder .ico{background:var(--blue-soft);color:var(--blue)}
+  .tool.missing .ico{filter:saturate(.3);opacity:.75}
+  .tool.missing .tool-main{cursor:default}
+
+  details.collapse > summary{list-style:none;cursor:pointer}
+  details.collapse > summary::-webkit-details-marker{display:none}
+  details.collapse > summary .sec-head h2::after{content:"▾";font-size:16px;color:var(--muted);transition:transform .2s;margin-left:4px}
+  details.collapse:not([open]) > summary .sec-head h2::after{transform:rotate(-90deg)}
+
+  .empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+  footer{border-top:1px solid var(--line);color:var(--muted);font-size:13px;padding:22px 0 34px}
+  footer .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  footer button{font:inherit;font-size:13px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 12px;cursor:pointer}
+  footer button:hover{border-color:var(--navy)}
+  .viewtag{font-weight:600;color:var(--card)}
+  .hidden{display:none!important}
+
+  @media (max-width:760px){
+    .wrap{padding:0 16px}
+    .hero-inner{flex-wrap:wrap;gap:16px;padding-top:24px;padding-bottom:22px}
+    .prayer{font-size:12px;border-top:0;padding-bottom:40px;line-height:1.5}
+    .sec-head{flex-direction:column;gap:4px}
+    .crest{width:60px}
+    .brand h1{font-size:36px}
+    .hero-right{margin-left:0;text-align:left;width:100%}
+    .toolbar{flex-direction:column;align-items:stretch}
+    .search{flex:none}
+    .jump a{height:38px}
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <img class="crest" src="crest.png" alt="Francis Douglas Memorial College crest">
+    <div class="brand">
+      <h1 id="title">Atrium<span>.</span></h1>
+      <div class="sub" id="subtitle">FDMC teaching tools</div>
+    </div>
+    <div class="hero-right">
+      <div class="greet" id="greet">Kia ora</div>
+      <div class="date" id="date"></div>
+    </div>
+  </div>
+  <div class="prayer wrap" id="prayer"></div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Find a tool or folder…" autocomplete="off" aria-label="Search Atrium">
+      <kbd>/</kbd>
+    </label>
+    <nav class="jump" id="jump"></nav>
+  </div>
+  <main id="main"></main>
+  <div class="empty" id="empty">Nothing matches that search.</div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Atrium · Francis Douglas Memorial College · <i>Christo Duce</i></span>
+    <span style="margin-left:auto">Showing <span class="viewtag" id="viewname">Staff view</span></span>
+    <button id="toggleView" type="button">Switch to My view</button>
+  </div>
+</footer>
+
+<script src="links.js"></script>
+<script>
+(function(){
+  const CFG = window.ATRIUM;
+  const main = document.getElementById('main');
+  if(!CFG){
+    main.innerHTML = '<p style="padding:40px 0;color:#9E1B32"><b>Atrium can\'t read links.js.</b> Check the last edit for a missing comma or quote mark.</p>';
+    return;
+  }
+
+  /* ---------- Icons ---------- */
+  const I = {
+    star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>',
+    prism:'<svg viewBox="0 0 40 40" fill="none" stroke-linecap="round"><line x1="1" y1="23" x2="15" y2="20" stroke="#fff" stroke-width="2.4"/><line x1="25" y1="18" x2="39" y2="12" stroke="#e0566a" stroke-width="2.4"/><line x1="25" y1="20" x2="39" y2="20" stroke="#D4A72C" stroke-width="2.4"/><line x1="25" y1="22" x2="39" y2="28" stroke="#8fb3e6" stroke-width="2.4"/><path d="M20 5 L33 32 L7 32 Z" fill="rgba(255,255,255,.14)" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>',
+    clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9.5 2.5h5" stroke="#fff"/><path d="M19 5l1.5 1.5" stroke="#fff"/></svg>',
+    laurel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20C4 17 3 12 5 6"/><path d="M16 20c4-3 5-8 3-14"/><path d="M5.3 9.5C3.8 9 3 7.8 3 6.5c1.4 0 2.5.8 2.8 2"/><path d="M5 14c-1.6-.2-2.6-1.3-2.8-2.6 1.4-.2 2.6.5 3.1 1.7"/><path d="M6.8 17.6c-1.5.3-2.8-.4-3.4-1.6 1.3-.5 2.7-.1 3.5.9"/><path d="M18.7 9.5c1.5-.5 2.3-1.7 2.3-3-1.4 0-2.5.8-2.8 2"/><path d="M19 14c1.6-.2 2.6-1.3 2.8-2.6-1.4-.2-2.6.5-3.1 1.7"/><path d="M17.2 17.6c1.5.3 2.8-.4 3.4-1.6-1.3-.5-2.7-.1-3.5.9"/><path d="M12 7v7M9.5 9.5h5" stroke="#fff"/></svg>',
+    form:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    sheet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/></svg>',
+    folder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    code:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>',
+    classroom:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><circle cx="12" cy="9.5" r="2"/><path d="M8.5 14c.8-1.4 2-2 3.5-2s2.7.6 3.5 2M8 21h8"/></svg>',
+    drive:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8.5 3.5h7l6 10.5-3.5 6h-12L2.5 14z"/><path d="M8.5 3.5L15 14.5M15.5 3.5L9 14.5M2.5 14h19" opacity=".6"/></svg>',
+    globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.5 5.7 3.5 9s-1 6.3-3.5 9c-2.5-2.7-3.5-5.7-3.5-9S9.5 5.7 12 3z"/></svg>',
+    heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+    arrow:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>'
+  };
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const has = u => typeof u==='string' && u.trim()!=='';
+  function chipIcon(label,url){
+    const l=(label+' '+url).toLowerCase();
+    if(l.includes('script.google')||l.includes('github')) return I.code;
+    if(l.includes('spreadsheets')||l.includes('sheet')||l.includes('library')) return I.sheet;
+    if(l.includes('forms')||l.includes('form')||l.includes('question')) return I.form;
+    if(l.includes('drive')||l.includes('folder')) return I.folder;
+    if(l.includes('mailchimp')) return I.mail;
+    if(l.includes('raisely')) return I.heart;
+    return l.includes('http')&&!l.includes('google')?I.globe:I.link;
+  }
+  function chip(c){
+    const icon=c.icon&&I[c.icon]?I[c.icon]:chipIcon(c.label,c.url||'');
+    return has(c.url)
+      ? `<a class="chip" href="${esc(c.url)}" target="_blank" rel="noopener" data-s="${esc(c.label)}">${icon}${esc(c.label)}</a>`
+      : `<span class="chip need" title="Add this link in links.js" data-s="${esc(c.label)}">${icon}${esc(c.label)} · link needed</span>`;
+  }
+
+  /* ---------- View (Staff / My view) ---------- */
+  const params=new URLSearchParams(location.search);
+  let me=false;
+  try{ me=localStorage.getItem('atrium-me')==='1'; }catch(e){}
+  if(params.has('me')){ me=params.get('me')!=='0'; try{localStorage.setItem('atrium-me',me?'1':'0')}catch(e){} }
+
+  /* ---------- Render ---------- */
+  function render(){
+    let html='', jump='';
+    CFG.sections.forEach(sec=>{
+      if(sec.personal && !me) return;
+      const items=(sec.items||[]).filter(it=>me||!it.personal);
+      const links=(sec.links||[]).filter(l=>me||!l.personal);
+      if(!items.length && !links.length) return;
+      if(!sec.collapsed) jump+=`<a href="#sec-${esc(sec.id)}">${esc(sec.title)}</a>`;
+
+      let body='';
+      if(items.length){
+        body+='<div class="grid">'+items.map(it=>{
+          const ok=has(it.url)&&!it.placeholder;
+          const cls='tool'+(it.placeholder?' placeholder':'')+(!ok&&!it.placeholder?' missing':'');
+          const badges=(it.badge?`<span class="badge">${esc(it.badge)}</span>`:'')+(!ok&&!it.placeholder?'<span class="badge need">Link needed</span>':'');
+          const inner=`<div class="ico">${I[it.icon]||I.link}</div>
+            <div><h3>${esc(it.name)} ${badges}${ok?`<span class="open">${I.arrow}</span>`:''}</h3>
+            <p>${esc(it.tagline)}</p>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</div>`;
+          const main=ok?`<a class="tool-main" href="${esc(it.url)}" target="_blank" rel="noopener">${inner}</a>`
+                       :`<div class="tool-main">${inner}</div>`;
+          const extras=(it.extra||[]).filter(e=>me||!e.personal);
+          const ex=extras.length?`<div class="extras">${extras.map(chip).join('')}</div>`:'';
+          const search=[it.name,it.tagline,it.badge,...extras.map(e=>e.label)].join(' ');
+          return `<article class="${cls}" data-s="${esc(search)}">${main}${ex}</article>`;
+        }).join('')+'</div>';
+      }
+      if(links.length){
+        body+=`<div class="linkbox">${sec.linksTitle?`<h4>${esc(sec.linksTitle)}</h4>`:''}<div class="chips">${links.map(chip).join('')}</div></div>`;
+      }
+      const head=`<div class="sec-head"><h2>${esc(sec.title)}</h2>${sec.blurb?`<p>${esc(sec.blurb)}</p>`:''}</div>`;
+      html+= sec.collapsed
+        ? `<section class="block" id="sec-${esc(sec.id)}"><details class="collapse"><summary>${head}</summary>${body}</details></section>`
+        : `<section class="block" id="sec-${esc(sec.id)}">${head}${body}</section>`;
+    });
+    main.innerHTML=html;
+    document.getElementById('jump').innerHTML=jump;
+    document.getElementById('viewname').textContent=me?'My view':'Staff view';
+    document.getElementById('toggleView').textContent=me?'Switch to Staff view':'Switch to My view';
+    filter();
+  }
+
+  /* ---------- Search ---------- */
+  const q=document.getElementById('q');
+  function filter(){
+    const t=q.value.trim().toLowerCase();
+    let any=false;
+    main.querySelectorAll('section.block').forEach(sec=>{
+      let n=0;
+      sec.querySelectorAll('.tool,.linkbox .chip').forEach(el=>{
+        const hit=!t||(el.dataset.s||'').toLowerCase().includes(t);
+        el.classList.toggle('hidden',!hit); if(hit)n++;
+      });
+      sec.querySelectorAll('.linkbox').forEach(b=>b.classList.toggle('hidden',t&&!b.querySelector('.chip:not(.hidden)')));
+      sec.classList.toggle('hidden',!n);
+      if(t&&n){const d=sec.querySelector('details');if(d)d.open=true;}
+      if(n)any=true;
+    });
+    document.getElementById('empty').style.display=any?'none':'block';
+  }
+  q.addEventListener('input',filter);
+  q.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){const a=main.querySelector('.tool:not(.hidden) a.tool-main, .chip:not(.hidden)[href]');if(a)window.open(a.href,'_blank','noopener');}
+    if(e.key==='Escape'){q.value='';filter();q.blur();}
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='/'&&document.activeElement!==q&&!/input|textarea/i.test(document.activeElement.tagName)){e.preventDefault();q.focus();}
+  });
+  document.getElementById('toggleView').addEventListener('click',()=>{
+    me=!me; try{localStorage.setItem('atrium-me',me?'1':'0')}catch(e){} render();
+  });
+
+  /* ---------- Header text ---------- */
+  document.getElementById('title').innerHTML=esc(CFG.title||'Atrium')+'<span>.</span>';
+  document.getElementById('subtitle').textContent=CFG.subtitle||'';
+  document.getElementById('prayer').innerHTML=CFG.prayer?`<b>✝</b>${esc(CFG.prayer)}<b>✝</b>`:'';
+  const now=new Date(), h=now.getHours();
+  document.getElementById('greet').textContent = h<12?'Mōrena':(h<17?'Kia ora':'Ahiahi mārie');
+  document.getElementById('date').textContent=now.toLocaleDateString('en-NZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+  render();
+})();
+</script>
+</body>
+</html>
