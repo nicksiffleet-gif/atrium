@@ -22,6 +22,13 @@ window.ATRIUM = {
   subtitle: "FDMC teaching tools",
   prayer: "Let us remember we are in the holy presence of God",
 
+     today: {
+    show: true,
+    endpoint: "https://script.google.com/macros/s/AKfycbxn8VieHpPP4ScfWOSl7Jen2lkpiYNeAR_Q9Ayuxf6mtlDJh44WFCNVpXZLgkJUfY9vXQ/exec",                 // ← LINK 11: Atrium Today web app (/exec)
+    tasksUrl: "https://tasks.google.com",
+    switchToTomorrowAt: 16,
+  },
+
   sections: [
 
     /* ------------------------------------------------------------------ */
@@ -38,11 +45,23 @@ window.ATRIUM = {
           personal: true,
           url: "https://script.google.com/a/macros/fdmc.school.nz/s/AKfycbxceksBb-iBk8puJAmoYerzC5AE0-gv94i3JfdK9NTtZlOawfdvCAyKv_fmuvfHYU9Vyg/exec",            // ← LINK 1: Signum web app (/exec)  – see SETUP.md
         },
+                 {
+          name: "KAMAR",
+          tagline: "Attendance, student records and markbooks.",
+          icon: "school",
+          url: "",            // ← LINK 12: KAMAR web portal
+        },
         {
           name: "Google Classroom",
           tagline: "Your classes, assignments and grades.",
           icon: "classroom",
           url: "https://classroom.google.com",
+        },
+                 {
+          name: "Gmail",
+          tagline: "Your FDMC school email.",
+          icon: "mail",
+          url: "https://mail.google.com",
         },
         {
           name: "Google Drive",
