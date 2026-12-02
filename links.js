@@ -137,12 +137,12 @@ window.ATRIUM = {
       collapsed: true,
       items: [],
       links: [
-        { label: "Signum – Apps Script",            url: "https://script.google.com/a/macros/fdmc.school.nz/s/AKfycbxceksBb-iBk8puJAmoYerzC5AE0-gv94i3JfdK9NTtZlOawfdvCAyKv_fmuvfHYU9Vyg/exec" },  // ← LINK 6
-        { label: "Signum – Drive folder",           url: "" },  // ← LINK 7
-        { label: "Mahi Tīmatanga – Question library", url: "" },  // ← LINK 8
+        { label: "Signum – Apps Script",            url: "https://script.google.com/home/projects/1XyRJUvF9PgxAqfVzKRrWT3p3xIR8CLG2X9Th7lB9cKYq7zV8ZHOZnuh9/edit" },  // ← LINK 6
+        { label: "Signum – Drive folder",           url: "https://drive.google.com/drive/folders/1fQ6dvV2zru1vVpqjQELLizH__BuURWhM" },  // ← LINK 7
+        { label: "Mahi Tīmatanga – Question library", url: "https://docs.google.com/spreadsheets/d/1GGYvsOVYUZQXhwZZu42WM2H-Q6CRX0qLHcQYloDlKMw/edit?gid=1552043361#gid=1552043361" },  // ← LINK 8
         { label: "Mahi Tīmatanga – GitHub repo",    url: "https://github.com/nicksiffleet-gif/mahi-timatanga" },
-        { label: "Prism – Quizzes folder",          url: "" },  // ← LINK 9
-        { label: "Foundation – Database Sheet",     url: "" },  // ← LINK 10
+        { label: "Prism – Quizzes folder",          url: "https://drive.google.com/drive/folders/1lAuGavKfp4z_AlNedWHfscxiTiDkMFgg" },  // ← LINK 9
+        { label: "Foundation – Database Sheet",     url: "https://docs.google.com/spreadsheets/d/1TWlPYuVhgLUmSe7YGhyZnzH6EEslncYoRkHPYZdIivw/edit?gid=581073598#gid=581073598" },  // ← LINK 10
         { label: "Atrium – GitHub repo",            url: "https://github.com/nicksiffleet-gif/atrium" },
       ],
     },
