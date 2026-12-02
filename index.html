@@ -68,6 +68,50 @@
     padding:0 14px;height:48px;display:flex;align-items:center;border-radius:14px;box-shadow:var(--shadow)}
   .jump a:hover{border-color:var(--navy)}
 
+
+  /* ---------- Today panel ---------- */
+  #today{margin-top:22px}
+  .today{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .t-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--line);
+    background:linear-gradient(90deg,var(--gold-soft),#fff 60%)}
+  .t-head h2{margin:0;font-family:var(--head);font-size:20px;color:var(--navy)}
+  .t-head h2 small{font:500 14px var(--body);color:var(--muted);margin-left:8px}
+  .t-tabs{margin-left:auto;display:flex;gap:6px;align-items:center}
+  .t-tabs button,.t-connect button{font:600 13px var(--body);border:1px solid var(--line);background:#fff;color:var(--navy);
+    border-radius:10px;padding:6px 12px;cursor:pointer}
+  .t-tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .t-tabs button:hover{border-color:var(--navy)}
+  .t-grid{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:0}
+  .t-grid.no-tasks{grid-template-columns:1fr 1.8fr}
+  .t-col{padding:16px 20px;border-right:1px solid var(--line);min-width:0}
+  .t-col:last-child{border-right:0}
+  .t-col h4{margin:0 0 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .t-all{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .t-all span{font-size:12.5px;font-weight:600;color:var(--card);background:var(--card-soft);padding:4px 10px;border-radius:999px}
+  .t-list{list-style:none;margin:0;padding:0}
+  .t-list li{display:flex;gap:12px;padding:7px 0;border-top:1px dashed var(--line);font-size:14px}
+  .t-list li:first-child{border-top:0}
+  .t-time{flex:none;width:92px;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;padding-top:1px}
+  .t-what b{font-weight:600;color:var(--ink)}
+  .t-what small{display:block;color:var(--muted);font-size:12.5px}
+  .t-list li.past{opacity:.45}
+  .t-list li.now{background:var(--gold-soft);margin:0 -10px;padding:7px 10px;border-radius:10px;border-top-color:transparent}
+  .t-list li.now .t-time{color:var(--gold-text);font-weight:700}
+  .t-list li.now + li{border-top-color:transparent}
+  .t-due{color:var(--muted);font-size:12px}
+  .t-due.late{color:var(--card);font-weight:600}
+  .t-msg{margin:0;padding:18px 20px;color:var(--muted);font-size:14px}
+  .t-msg code{background:#EEF0F3;padding:1px 6px;border-radius:6px}
+  .t-none{color:var(--muted);font-size:13.5px;margin:2px 0}
+  .t-err{color:var(--card);font-size:13px}
+  .t-connect{padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+  .t-connect label{font-weight:600;color:var(--navy)}
+  .t-connect div{display:flex;gap:8px}
+  .t-connect input{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:10px;padding:7px 12px;width:260px;max-width:100%}
+  .t-connect small{color:var(--muted)}
+  .t-foot{display:flex;gap:14px;padding:9px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);background:#FAFBFC}
+  .t-foot a{color:var(--muted);cursor:pointer}
+
   /* ---------- Sections ---------- */
   main{padding-bottom:40px}
   section.block{margin-top:38px;scroll-margin-top:20px}
@@ -138,6 +182,9 @@
     .search{flex:none}
     .jump a{height:38px}
     .grid{grid-template-columns:1fr}
+    .t-grid,.t-grid.no-tasks{grid-template-columns:1fr}
+    .t-col{border-right:0;border-bottom:1px solid var(--line)}
+    .t-tabs{margin-left:0}
   }
 </style>
 </head>
@@ -167,6 +214,7 @@
     </label>
     <nav class="jump" id="jump"></nav>
   </div>
+  <section id="today" class="hidden" aria-label="Today"></section>
   <main id="main"></main>
   <div class="empty" id="empty">Nothing matches that search.</div>
 </div>
@@ -205,6 +253,7 @@
     heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
     mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
     book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg>',
+    school:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5z"/><path d="M7 12.5V17c1.5 1.3 3.2 2 5 2s3.5-.7 5-2v-4.5"/><path d="M21 10v5"/></svg>',
     plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
     arrow:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>'
@@ -274,6 +323,89 @@
     document.getElementById('viewname').textContent=me?'My view':'Staff view';
     document.getElementById('toggleView').textContent=me?'Switch to Staff view':'Switch to My view';
     filter();
+    if(typeof renderToday==='function') renderToday();
+  }
+
+
+  /* ---------- Today panel (My view only) ---------- */
+  const T = CFG.today || {};
+  const todayEl = document.getElementById('today');
+  let dayOffset = (new Date().getHours() >= (T.switchToTomorrowAt || 16)) ? 1 : 0;
+  const keyGet = () => { try { return localStorage.getItem('atrium-key') || ''; } catch (e) { return ''; } };
+  const keySet = k => { try { k ? localStorage.setItem('atrium-key', k) : localStorage.removeItem('atrium-key'); } catch (e) {} };
+  const dayName = d => d === 0 ? 'Today' : d === 1 ? 'Tomorrow' : d === -1 ? 'Yesterday' : 'Day';
+
+  function shell(inner, label){
+    const tabs = has(T.endpoint) && keyGet()
+      ? `<div class="t-tabs"><button data-d="0" class="${dayOffset===0?'on':''}">Today</button><button data-d="1" class="${dayOffset===1?'on':''}">Tomorrow</button><button data-r title="Refresh from KAMAR">↻</button></div>` : '';
+    return `<div class="today"><div class="t-head"><h2>${dayName(dayOffset)}${label?`<small>${esc(label)}</small>`:''}</h2>${tabs}</div>${inner}</div>`;
+  }
+  function bindTabs(){
+    todayEl.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{dayOffset=+b.dataset.d;renderToday();});
+    const r=todayEl.querySelector('[data-r]'); if(r) r.onclick=()=>renderToday(true);
+    const f=todayEl.querySelector('[data-forget]'); if(f) f.onclick=()=>{ if(confirm('Remove the Atrium key from this browser?')){keySet('');renderToday();} };
+  }
+  function renderToday(fresh){
+    if(!me || !T.show){ todayEl.classList.add('hidden'); todayEl.innerHTML=''; return; }
+    todayEl.classList.remove('hidden');
+    if(!has(T.endpoint)){
+      todayEl.innerHTML = shell('<p class="t-msg">Your day summary isn\'t connected yet. Follow <b>SETUP.md → Step 7</b> to set up the Atrium Today script, then paste its link into <code>links.js</code> → <code>today</code> → <code>endpoint</code>.</p>');
+      return;
+    }
+    const key = keyGet();
+    if(!key){
+      todayEl.innerHTML = shell(`<form class="t-connect" id="tkey"><label for="tkeyIn">Enter your Atrium key to show your day on this device</label>
+        <div><input type="password" id="tkeyIn" placeholder="Atrium key" autocomplete="off"><button type="submit">Connect</button></div>
+        <small>Saved only in this browser. Find it in the Atrium Today script → Project Settings → Script properties → ATRIUM_KEY.</small></form>`);
+      document.getElementById('tkey').onsubmit = e => { e.preventDefault(); const v=document.getElementById('tkeyIn').value.trim(); if(v){keySet(v);renderToday(true);} };
+      return;
+    }
+    todayEl.innerHTML = shell('<p class="t-msg">Loading your day…</p>'); bindTabs();
+    const url = T.endpoint + (T.endpoint.includes('?')?'&':'?') + 'key=' + encodeURIComponent(key) + '&day=' + dayOffset + (fresh?'&fresh=1':'');
+    fetch(url).then(r=>r.json()).then(data=>{
+      if(!data.ok){
+        if(data.error==='bad-key'){ keySet(''); todayEl.innerHTML = shell('<p class="t-msg t-err">That key wasn\'t accepted. Check ATRIUM_KEY in the script and enter it again.</p>'); setTimeout(()=>renderToday(),2500); return; }
+        throw new Error(data.error||'Unknown error');
+      }
+      todayEl.innerHTML = shell(drawDay(data), data.label); bindTabs();
+    }).catch(err=>{
+      todayEl.innerHTML = shell(`<p class="t-msg t-err">Couldn't load your day (${esc(err.message)}). Check the endpoint link is the /exec URL and the script is deployed for "Anyone".</p>`); bindTabs();
+    });
+  }
+  function drawDay(d){
+    const nowHM = new Date().toTimeString().slice(0,5);
+    const feed = (f, emptyText) => {
+      if(!f) return '';
+      if(f.error==='not-set') return '<p class="t-none">Feed link not added yet.</p>';
+      if(f.error) return `<p class="t-err">${esc(f.error)}</p>`;
+      const all=f.events.filter(e=>e.allDay), timed=f.events.filter(e=>!e.allDay);
+      let h = all.length?`<div class="t-all">${all.map(e=>`<span>${esc(e.title)}</span>`).join('')}</div>`:'';
+      if(timed.length){
+        h += '<ul class="t-list">'+timed.map(e=>{
+          let cls='';
+          if(dayOffset===0){ if(e.end && e.end<=nowHM) cls='past'; else if(e.start<=nowHM && (!e.end||e.end>nowHM)) cls='now'; }
+          return `<li class="${cls}"><span class="t-time">${esc(e.start)}${e.end?'–'+esc(e.end):''}</span><span class="t-what"><b>${esc(e.title)}</b>${e.location?`<small>${esc(e.location)}</small>`:''}</span></li>`;
+        }).join('')+'</ul>';
+      }
+      if(!all.length && !timed.length) h = `<p class="t-none">${emptyText}</p>`;
+      return h;
+    };
+    const hasTasks = d.tasks && (d.tasks.error || (d.tasks.items||[]).length || d.tasks.total===0);
+    let tasks='';
+    if(hasTasks){
+      if(d.tasks.error) tasks=`<p class="t-err">${esc(d.tasks.error)}</p>`;
+      else if(!d.tasks.items.length) tasks='<p class="t-none">All done – no open tasks.</p>';
+      else tasks='<ul class="t-list">'+d.tasks.items.map(t=>{
+        const late=t.due && t.due<d.date, today=t.due===d.date;
+        const due=t.due?(late?'Overdue':today?'Due today':'Due '+new Date(t.due+'T12:00').toLocaleDateString('en-NZ',{weekday:'short',day:'numeric',month:'short'})):'';
+        return `<li><span class="t-what"><b>${esc(t.title)}</b>${due?`<small class="t-due ${late?'late':''}">${due}</small>`:''}</span></li>`;
+      }).join('')+'</ul>'+(d.tasks.total>d.tasks.items.length?`<p class="t-none">+ ${d.tasks.total-d.tasks.items.length} more</p>`:'');
+    }
+    return `<div class="t-grid ${hasTasks?'':'no-tasks'}">
+      <div class="t-col"><h4>School calendar</h4>${feed(d.feeds.school,'Nothing on the school calendar.')}</div>
+      <div class="t-col"><h4>My day</h4>${feed(d.feeds.personal,'No classes or events.')}</div>
+      ${hasTasks?`<div class="t-col"><h4>Tasks${T.tasksUrl?` · <a href="${esc(T.tasksUrl)}" target="_blank" rel="noopener" style="color:inherit">open</a>`:''}</h4>${tasks}</div>`:''}
+    </div><div class="t-foot"><span>From KAMAR · updated ${esc(d.updated)}</span><a data-forget style="margin-left:auto">Forget key on this device</a></div>`;
   }
 
   /* ---------- Search ---------- */
